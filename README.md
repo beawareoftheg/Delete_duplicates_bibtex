@@ -1,119 +1,111 @@
-# Rimuovi Duplicati da File BibTeX
+# BibTeX Duplicate Remover
 
-Questi script aiutano a rimuovere entry duplicate dai file `.bib` utilizzati in LaTeX, mantenendo solo la prima occorrenza di ogni citation key.
+These scripts help remove duplicate entries from `.bib` files used in LaTeX, keeping only the first occurrence of each citation key.
 
-## File inclusi
+## Included Files
 
-1. **`remove_bib_duplicates_simple.py`** - Versione semplice e veloce
-2. **`remove_bib_duplicates.py`** - Versione avanzata con più opzioni
-3. **`test_references.bib`** - File di esempio per testare gli script
+1. **`remove_bib_duplicates_simple.py`** - Simple and fast version
+2. **`remove_bib_duplicates.py`** - Advanced version with more options
+3. **`test_references.bib`** - Example file to test the scripts
 
-## Uso Rapido
+## Quick Usage
 
-### Script Semplice
+### Simple Script
 ```bash
 python3 remove_bib_duplicates_simple.py references.bib
 ```
 
-Questo creerà un file `references_clean.bib` senza duplicati.
+This will create a `references_clean.bib` file without duplicates.
 
-### Con file di output personalizzato:
+### With custom output file:
 ```bash
 python3 remove_bib_duplicates_simple.py references.bib output_clean.bib
 ```
 
-## Uso Avanzato
+## Advanced Usage
 
-### Script Avanzato
+### Advanced Script
 ```bash
 python3 remove_bib_duplicates.py references.bib
 ```
 
-### Opzioni disponibili:
+### Available options:
 ```bash
-# Specifica file di output
+# Specify output file
 python3 remove_bib_duplicates.py references.bib -o clean_references.bib
 
-# Sovrascrivi il file originale (crea automaticamente un backup)
+# Overwrite original file (automatically creates backup)
 python3 remove_bib_duplicates.py references.bib --overwrite
 
-# Mostra aiuto
-python3 remove_bib_duplicates.py --help
+# Show help
+python3 remove_bib_duplicates.py references.bib --help
 ```
 
-## Caratteristiche
+## How It Works
 
-### Script Semplice
-- ✅ Veloce e diretto
-- ✅ Ideale per file .bib ben formattati
-- ✅ Mostra conteggio duplicati rimossi
-- ✅ Usa regex ottimizzata per performance
+The scripts identify duplicate BibTeX entries based on the **citation key** (the key after `@type{`). 
 
-### Script Avanzato
-- ✅ Gestione robusta di file .bib complessi
-- ✅ Bilanciamento automatico delle parentesi graffe
-- ✅ Statistiche dettagliate
-- ✅ Opzione backup automatico
-- ✅ Gestione errori completa
-- ✅ Interfaccia a riga di comando completa
-
-## Come Funziona
-
-Gli script identificano le entry BibTeX duplicate basandosi sulla **citation key** (la chiave dopo `@tipo{`). 
-
-Esempio:
+Example:
 ```bibtex
 @article{smith2023federated,  ← citation key
   title={...},
   ...
 }
 
-@article{smith2023federated,  ← DUPLICATO (stessa citation key)
+@article{smith2023federated,  ← DUPLICATE (same citation key)
   title={...},
   ...
 }
 ```
 
-Viene mantenuta solo la **prima occorrenza** e rimosse tutte le successive.
+Only the **first occurrence** is kept, and all subsequent ones are removed.
 
-## Test
+## Testing
 
-Per testare gli script:
+To test the scripts:
 
 ```bash
-# Testa lo script semplice
+# Test simple script
 python3 remove_bib_duplicates_simple.py test_references.bib
 
-# Testa lo script avanzato  
+# Test advanced script  
 python3 remove_bib_duplicates.py test_references.bib -o test_clean.bib
 ```
 
-Il file `test_references.bib` contiene deliberatamente alcuni duplicati per dimostrare il funzionamento.
+The `test_references.bib` file deliberately contains some duplicates to demonstrate functionality.
 
-## Requisiti
+## Requirements
 
 - Python 3.6+
-- Moduli standard: `re`, `argparse`, `os`, `collections`
+- Standard modules: `re`, `argparse`, `os`, `collections`
 
-## Note Importanti
+## Important Notes
 
-1. **Backup**: Lo script avanzato crea automaticamente un backup quando usi `--overwrite`
-2. **Encoding**: Gli script supportano UTF-8 per caratteri speciali
-3. **Format**: Funziona con tutti i tipi di entry BibTeX (`@article`, `@book`, `@inproceedings`, ecc.)
-4. **Case-insensitive**: I tipi di entry sono trattati in modo case-insensitive
+1. **Backup**: The advanced script automatically creates a backup when using `--overwrite`
+2. **Encoding**: Scripts support UTF-8 for special characters
+3. **Format**: Works with all BibTeX entry types (`@article`, `@book`, `@inproceedings`, etc.)
+4. **Case-insensitive**: Entry types are treated case-insensitively
 
-## Esempi di Output
+## Example Output
 
 ```
-Processando: references.bib
-DUPLICATO trovato: smith2023federated - mantengo la prima occorrenza
-DUPLICATO trovato: wang2022blockchain - mantengo la prima occorrenza
+Processing: references.bib
+DUPLICATE found: smith2023federated - keeping first occurrence
+DUPLICATE found: wang2022blockchain - keeping first occurrence
 
---- STATISTICHE ---
-Entry originali: 6
-Entry uniche: 4
-Duplicati rimossi: 2
-Percentuale duplicati: 33.3%
+--- STATISTICS ---
+Original entries: 6
+Unique entries: 4
+Duplicates removed: 2
+Duplicate percentage: 33.3%
 
-✅ Processo completato con successo!
+✅ Process completed successfully!
 ```
+
+## License
+
+This project is open source. Feel free to use, modify, and distribute as needed.
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit issues or pull requests to improve the functionality of these scripts.
